@@ -1,0 +1,3829 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JLPT N3 단어장 — 파고다 500</title>
+<style>
+  :root {
+    --bg: #0f0f13;
+    --surface: #1a1a22;
+    --surface2: #22222e;
+    --border: rgba(255,255,255,0.08);
+    --text: #e8e6f0;
+    --muted: #7a788a;
+    --accent: #7c6ff7;
+    --accent-light: #a89bf5;
+    --success: #4caf82;
+    --danger: #e05c6a;
+    --warning: #e8a94a;
+    --tag-verb: #3d2e6b;
+    --tag-verb-t: #a89bf5;
+    --tag-iadj: #1e3a2f;
+    --tag-iadj-t: #4caf82;
+    --tag-nadj: #2e2318;
+    --tag-nadj-t: #e8a94a;
+    --tag-noun: #1e2a3a;
+    --tag-noun-t: #60a0d8;
+    --tag-adv: #2e1e28;
+    --tag-adv-t: #d47aaa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, 'Hiragino Kaku Gothic ProN', 'Noto Sans KR', sans-serif; min-height: 100vh; }
+
+  .app { max-width: 480px; margin: 0 auto; padding: 16px; }
+
+  /* Header */
+  .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-top: 8px; }
+  .logo { font-size: 15px; font-weight: 700; letter-spacing: -0.5px; color: var(--text); }
+  .logo span { color: var(--accent-light); }
+  .progress-info { font-size: 12px; color: var(--muted); }
+
+  /* Filter bar */
+  .filter-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 16px; scrollbar-width: none; }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-btn { flex-shrink: 0; padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-size: 12px; cursor: pointer; transition: all .15s; white-space: nowrap; }
+  .filter-btn.active { border-color: var(--accent); color: var(--accent-light); background: rgba(124,111,247,0.12); }
+
+  /* Progress bar */
+  .progress-wrap { margin-bottom: 20px; }
+  .progress-bar { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; margin-bottom: 6px; }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width .4s; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+
+  /* Card */
+  .card-wrap { perspective: 1000px; margin-bottom: 16px; }
+  .card { position: relative; width: 100%; border-radius: 20px; cursor: pointer; transform-style: preserve-3d; transition: transform .45s cubic-bezier(.4,0,.2,1); }
+  .card.flipped { transform: rotateY(180deg); }
+  .card-front, .card-back { backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); padding: 36px 28px; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+  .card-back { position: absolute; top: 0; left: 0; width: 100%; height: 100%; transform: rotateY(180deg); background: var(--surface2); }
+
+  .card-type { font-size: 11px; padding: 3px 10px; border-radius: 12px; font-weight: 600; letter-spacing: .5px; }
+  .type-동사 { background: var(--tag-verb); color: var(--tag-verb-t); }
+  .type-い형용사 { background: var(--tag-iadj); color: var(--tag-iadj-t); }
+  .type-な형용사 { background: var(--tag-nadj); color: var(--tag-nadj-t); }
+  .type-명사 { background: var(--tag-noun); color: var(--tag-noun-t); }
+  .type-부사 { background: var(--tag-adv); color: var(--tag-adv-t); }
+
+  .card-num { font-size: 11px; color: var(--muted); }
+  .card-kanji { font-size: 42px; font-weight: 700; letter-spacing: 2px; line-height: 1.1; text-align: center; }
+  .card-reading { font-size: 16px; color: var(--muted); letter-spacing: 1px; }
+  .card-hint { font-size: 12px; color: var(--muted); margin-top: 8px; opacity: .6; }
+
+  .card-meaning { font-size: 26px; font-weight: 700; color: var(--text); text-align: center; line-height: 1.3; }
+  .card-kanji-back { font-size: 20px; color: var(--muted); margin-top: 4px; }
+  .card-reading-back { font-size: 14px; color: var(--accent-light); }
+
+  /* Action buttons */
+  .actions { display: flex; gap: 10px; margin-bottom: 20px; }
+  .btn { flex: 1; padding: 14px; border-radius: 14px; border: none; font-size: 14px; font-weight: 600; cursor: pointer; transition: all .15s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn:active { transform: scale(0.97); }
+  .btn-again { background: rgba(224,92,106,0.12); color: var(--danger); border: 1px solid rgba(224,92,106,0.2); }
+  .btn-know { background: rgba(76,175,130,0.12); color: var(--success); border: 1px solid rgba(76,175,130,0.2); }
+  .btn-flip { background: rgba(124,111,247,0.12); color: var(--accent-light); border: 1px solid rgba(124,111,247,0.2); width: 100%; }
+
+  /* Stats row */
+  .stats { display: flex; gap: 8px; margin-bottom: 24px; }
+  .stat { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 8px; text-align: center; }
+  .stat-val { font-size: 20px; font-weight: 700; }
+  .stat-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .stat-know .stat-val { color: var(--success); }
+  .stat-again .stat-val { color: var(--danger); }
+  .stat-left .stat-val { color: var(--accent-light); }
+
+  /* Shuffle / Reset */
+  .toolbar { display: flex; gap: 8px; margin-bottom: 4px; }
+  .tool-btn { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-size: 12px; cursor: pointer; transition: all .15s; }
+  .tool-btn:hover { background: var(--surface); color: var(--text); }
+
+  /* Completion */
+  .completion { text-align: center; padding: 48px 20px; display: none; }
+  .completion.show { display: block; }
+  .completion h2 { font-size: 28px; margin-bottom: 8px; }
+  .completion p { color: var(--muted); margin-bottom: 24px; font-size: 14px; }
+  .completion .big { font-size: 48px; margin-bottom: 16px; }
+  .restart-btn { padding: 14px 32px; border-radius: 14px; border: none; background: var(--accent); color: white; font-size: 15px; font-weight: 600; cursor: pointer; }
+
+  .main-view { display: block; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="logo">JLPT N3 <span>500</span></div>
+    <div class="progress-info" id="prog-info">1 / 500</div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="setFilter('전체')">전체</button>
+    <button class="filter-btn" onclick="setFilter('동사')">동사</button>
+    <button class="filter-btn" onclick="setFilter('い형용사')">い형용사</button>
+    <button class="filter-btn" onclick="setFilter('な형용사')">な형용사</button>
+    <button class="filter-btn" onclick="setFilter('명사')">명사</button>
+    <button class="filter-btn" onclick="setFilter('부사')">부사</button>
+    <button class="filter-btn" onclick="setFilter('복습')">⟳ 복습만</button>
+  </div>
+
+  <div class="main-view" id="main-view">
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+      <div class="progress-label">
+        <span id="prog-label-l">0% 완료</span>
+        <span id="prog-label-r"></span>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat stat-know"><div class="stat-val" id="s-know">0</div><div class="stat-lbl">알았어</div></div>
+      <div class="stat stat-again"><div class="stat-val" id="s-again">0</div><div class="stat-lbl">복습</div></div>
+      <div class="stat stat-left"><div class="stat-val" id="s-left">0</div><div class="stat-lbl">남음</div></div>
+    </div>
+
+    <div class="card-wrap" onclick="flipCard()">
+      <div class="card" id="card">
+        <div class="card-front">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="card-type" id="c-type"></span>
+            <span class="card-num" id="c-num"></span>
+          </div>
+          <div class="card-kanji" id="c-kanji"></div>
+          <div class="card-reading" id="c-reading"></div>
+          <div class="card-hint">탭하면 뒤집혀요</div>
+        </div>
+        <div class="card-back">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="card-type" id="c-type-b"></span>
+          </div>
+          <div class="card-meaning" id="c-meaning"></div>
+          <div class="card-kanji-back" id="c-kanji-b"></div>
+          <div class="card-reading-back" id="c-reading-b"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="flip-btn-wrap">
+      <button class="btn btn-flip" onclick="flipCard()">뒤집기 (스페이스)</button>
+    </div>
+    <div id="action-wrap" style="display:none">
+      <div class="actions">
+        <button class="btn btn-again" onclick="answer(false)">✕ 다시</button>
+        <button class="btn btn-know" onclick="answer(true)">✓ 알았어</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button class="tool-btn" onclick="shuffleDeck()">🔀 섞기</button>
+      <button class="tool-btn" onclick="resetAll()">↺ 처음부터</button>
+    </div>
+  </div>
+
+  <div class="completion" id="completion">
+    <div class="big">🎉</div>
+    <h2>완료!</h2>
+    <p id="completion-msg"></p>
+    <button class="restart-btn" onclick="restartReview()">복습 단어만 다시</button>
+    <br><br>
+    <button class="tool-btn" style="width:100%;padding:12px;" onclick="resetAll()">처음부터 전체 반복</button>
+  </div>
+</div>
+
+<script>
+const WORDS = [
+  {
+    "id": 1,
+    "kanji": "飽きる",
+    "reading": "あきる",
+    "meaning": "질리다, 싫증나다",
+    "type": "동사"
+  },
+  {
+    "id": 2,
+    "kanji": "預ける",
+    "reading": "あずける",
+    "meaning": "맡기다",
+    "type": "동사"
+  },
+  {
+    "id": 3,
+    "kanji": "当たる",
+    "reading": "あたる",
+    "meaning": "맞다, 적중하다",
+    "type": "동사"
+  },
+  {
+    "id": 4,
+    "kanji": "余る",
+    "reading": "あまる",
+    "meaning": "남다",
+    "type": "동사"
+  },
+  {
+    "id": 5,
+    "kanji": "編む",
+    "reading": "あむ",
+    "meaning": "(스웨터를) 짜다",
+    "type": "동사"
+  },
+  {
+    "id": 6,
+    "kanji": "表す",
+    "reading": "あらわす",
+    "meaning": "나타내다, 표현하다",
+    "type": "동사"
+  },
+  {
+    "id": 7,
+    "kanji": "慌てる",
+    "reading": "あわてる",
+    "meaning": "허둥대다",
+    "type": "동사"
+  },
+  {
+    "id": 8,
+    "kanji": "急ぐ",
+    "reading": "いそぐ",
+    "meaning": "서두르다",
+    "type": "동사"
+  },
+  {
+    "id": 9,
+    "kanji": "挑む",
+    "reading": "いどむ",
+    "meaning": "도전하다",
+    "type": "동사"
+  },
+  {
+    "id": 10,
+    "kanji": "植える",
+    "reading": "うえる",
+    "meaning": "심다",
+    "type": "동사"
+  },
+  {
+    "id": 11,
+    "kanji": "受け取る",
+    "reading": "うけとる",
+    "meaning": "수취하다, 받다",
+    "type": "동사"
+  },
+  {
+    "id": 12,
+    "kanji": "疑う",
+    "reading": "うたがう",
+    "meaning": "의심하다",
+    "type": "동사"
+  },
+  {
+    "id": 13,
+    "kanji": "打つ",
+    "reading": "うつ",
+    "meaning": "치다",
+    "type": "동사"
+  },
+  {
+    "id": 14,
+    "kanji": "移る",
+    "reading": "うつる",
+    "meaning": "옮다, 이동하다",
+    "type": "동사"
+  },
+  {
+    "id": 15,
+    "kanji": "奪う",
+    "reading": "うばう",
+    "meaning": "빼앗다",
+    "type": "동사"
+  },
+  {
+    "id": 16,
+    "kanji": "埋める",
+    "reading": "うめる",
+    "meaning": "묻다, 메우다, 채우다",
+    "type": "동사"
+  },
+  {
+    "id": 17,
+    "kanji": "売り切れる",
+    "reading": "うりきれる",
+    "meaning": "다 팔리다, 매진되다",
+    "type": "동사"
+  },
+  {
+    "id": 18,
+    "kanji": "追いつく",
+    "reading": "おいつく",
+    "meaning": "따라잡다",
+    "type": "동사"
+  },
+  {
+    "id": 19,
+    "kanji": "抑える",
+    "reading": "おさえる",
+    "meaning": "억제하다, 줄이다",
+    "type": "동사"
+  },
+  {
+    "id": 20,
+    "kanji": "押す",
+    "reading": "おす",
+    "meaning": "누르다, 밀다",
+    "type": "동사"
+  },
+  {
+    "id": 21,
+    "kanji": "落ち着く",
+    "reading": "おちつく",
+    "meaning": "침착하다, 차분해지다",
+    "type": "동사"
+  },
+  {
+    "id": 22,
+    "kanji": "驚く",
+    "reading": "おどろく",
+    "meaning": "놀라다",
+    "type": "동사"
+  },
+  {
+    "id": 23,
+    "kanji": "覚える",
+    "reading": "おぼえる",
+    "meaning": "외우다, 기억하다",
+    "type": "동사"
+  },
+  {
+    "id": 24,
+    "kanji": "折る",
+    "reading": "おる",
+    "meaning": "꺾다, 접다",
+    "type": "동사"
+  },
+  {
+    "id": 25,
+    "kanji": "折れる",
+    "reading": "おれる",
+    "meaning": "꺾이다, 접히다",
+    "type": "동사"
+  },
+  {
+    "id": 26,
+    "kanji": "替える",
+    "reading": "かえる",
+    "meaning": "바꾸다, 교환하다",
+    "type": "동사"
+  },
+  {
+    "id": 27,
+    "kanji": "輝く",
+    "reading": "かがやく",
+    "meaning": "빛나다",
+    "type": "동사"
+  },
+  {
+    "id": 28,
+    "kanji": "隠す",
+    "reading": "かくす",
+    "meaning": "숨기다",
+    "type": "동사"
+  },
+  {
+    "id": 29,
+    "kanji": "駆ける",
+    "reading": "かける",
+    "meaning": "전속력으로 달리다, 뛰다",
+    "type": "동사"
+  },
+  {
+    "id": 30,
+    "kanji": "囲む",
+    "reading": "かこむ",
+    "meaning": "둘러싸다",
+    "type": "동사"
+  },
+  {
+    "id": 31,
+    "kanji": "重ねる",
+    "reading": "かさねる",
+    "meaning": "겹치다, 포개다, 거듭하다",
+    "type": "동사"
+  },
+  {
+    "id": 32,
+    "kanji": "飾る",
+    "reading": "かざる",
+    "meaning": "장식하다",
+    "type": "동사"
+  },
+  {
+    "id": 33,
+    "kanji": "貸す",
+    "reading": "かす",
+    "meaning": "빌려주다",
+    "type": "동사"
+  },
+  {
+    "id": 34,
+    "kanji": "借りる",
+    "reading": "かりる",
+    "meaning": "빌리다",
+    "type": "동사"
+  },
+  {
+    "id": 35,
+    "kanji": "枯れる",
+    "reading": "かれる",
+    "meaning": "시들다",
+    "type": "동사"
+  },
+  {
+    "id": 36,
+    "kanji": "乾く",
+    "reading": "かわく",
+    "meaning": "마르다, 건조되다",
+    "type": "동사"
+  },
+  {
+    "id": 37,
+    "kanji": "消える",
+    "reading": "きえる",
+    "meaning": "꺼지다, 사라지다",
+    "type": "동사"
+  },
+  {
+    "id": 38,
+    "kanji": "嫌う",
+    "reading": "きらう",
+    "meaning": "싫어하다",
+    "type": "동사"
+  },
+  {
+    "id": 39,
+    "kanji": "配る",
+    "reading": "くばる",
+    "meaning": "나눠주다",
+    "type": "동사"
+  },
+  {
+    "id": 40,
+    "kanji": "組み立てる",
+    "reading": "くみたてる",
+    "meaning": "조립하다",
+    "type": "동사"
+  },
+  {
+    "id": 41,
+    "kanji": "組む",
+    "reading": "くむ",
+    "meaning": "짜다, (팔짱을) 끼다",
+    "type": "동사"
+  },
+  {
+    "id": 42,
+    "kanji": "繰り返す",
+    "reading": "くりかえす",
+    "meaning": "반복하다",
+    "type": "동사"
+  },
+  {
+    "id": 43,
+    "kanji": "加える",
+    "reading": "くわえる",
+    "meaning": "더하다, 추가하다",
+    "type": "동사"
+  },
+  {
+    "id": 44,
+    "kanji": "消す",
+    "reading": "けす",
+    "meaning": "끄다, 지우다",
+    "type": "동사"
+  },
+  {
+    "id": 45,
+    "kanji": "凍る",
+    "reading": "こおる",
+    "meaning": "얼다",
+    "type": "동사"
+  },
+  {
+    "id": 46,
+    "kanji": "焦げる",
+    "reading": "こげる",
+    "meaning": "(음식이) 타다, 눌러붙다",
+    "type": "동사"
+  },
+  {
+    "id": 47,
+    "kanji": "断る",
+    "reading": "ことわる",
+    "meaning": "거절하다",
+    "type": "동사"
+  },
+  {
+    "id": 48,
+    "kanji": "転ぶ",
+    "reading": "ころぶ",
+    "meaning": "구르다, 넘어지다",
+    "type": "동사"
+  },
+  {
+    "id": 49,
+    "kanji": "怖がる",
+    "reading": "こわがる",
+    "meaning": "무서워하다",
+    "type": "동사"
+  },
+  {
+    "id": 50,
+    "kanji": "覚める",
+    "reading": "さめる",
+    "meaning": "(눈이) 떠지다",
+    "type": "동사"
+  },
+  {
+    "id": 51,
+    "kanji": "騒ぐ",
+    "reading": "さわぐ",
+    "meaning": "떠들다, 소란 피우다",
+    "type": "동사"
+  },
+  {
+    "id": 52,
+    "kanji": "触る",
+    "reading": "さわる",
+    "meaning": "만지다",
+    "type": "동사"
+  },
+  {
+    "id": 53,
+    "kanji": "沈む",
+    "reading": "しずむ",
+    "meaning": "가라앉다",
+    "type": "동사"
+  },
+  {
+    "id": 54,
+    "kanji": "従う",
+    "reading": "したがう",
+    "meaning": "따르다",
+    "type": "동사"
+  },
+  {
+    "id": 55,
+    "kanji": "縛る",
+    "reading": "しばる",
+    "meaning": "(끈으로) 묶다",
+    "type": "동사"
+  },
+  {
+    "id": 56,
+    "kanji": "絞る",
+    "reading": "しぼる",
+    "meaning": "(물기를) 짜다, (범위를) 줄이다",
+    "type": "동사"
+  },
+  {
+    "id": 57,
+    "kanji": "示す",
+    "reading": "しめす",
+    "meaning": "나타내다, 제시하다",
+    "type": "동사"
+  },
+  {
+    "id": 58,
+    "kanji": "締める",
+    "reading": "しめる",
+    "meaning": "바싹 졸라 메다",
+    "type": "동사"
+  },
+  {
+    "id": 59,
+    "kanji": "信じる",
+    "reading": "しんじる",
+    "meaning": "믿다",
+    "type": "동사"
+  },
+  {
+    "id": 60,
+    "kanji": "過ぎる",
+    "reading": "すぎる",
+    "meaning": "지나다",
+    "type": "동사"
+  },
+  {
+    "id": 61,
+    "kanji": "捨てる",
+    "reading": "すてる",
+    "meaning": "버리다",
+    "type": "동사"
+  },
+  {
+    "id": 62,
+    "kanji": "育てる",
+    "reading": "そだてる",
+    "meaning": "키우다",
+    "type": "동사"
+  },
+  {
+    "id": 63,
+    "kanji": "倒れる",
+    "reading": "たおれる",
+    "meaning": "쓰러지다, 넘어지다",
+    "type": "동사"
+  },
+  {
+    "id": 64,
+    "kanji": "確かめる",
+    "reading": "たしかめる",
+    "meaning": "확인하다",
+    "type": "동사"
+  },
+  {
+    "id": 65,
+    "kanji": "戦う",
+    "reading": "たたかう",
+    "meaning": "싸우다",
+    "type": "동사"
+  },
+  {
+    "id": 66,
+    "kanji": "畳む",
+    "reading": "たたむ",
+    "meaning": "(빨래를) 개다",
+    "type": "동사"
+  },
+  {
+    "id": 67,
+    "kanji": "経つ",
+    "reading": "たつ",
+    "meaning": "(시간이) 흐르다, 경과하다",
+    "type": "동사"
+  },
+  {
+    "id": 68,
+    "kanji": "黙る",
+    "reading": "だまる",
+    "meaning": "입 다물다",
+    "type": "동사"
+  },
+  {
+    "id": 69,
+    "kanji": "頼る",
+    "reading": "たよる",
+    "meaning": "의지하다, 기대다",
+    "type": "동사"
+  },
+  {
+    "id": 70,
+    "kanji": "違う",
+    "reading": "ちがう",
+    "meaning": "다르다",
+    "type": "동사"
+  },
+  {
+    "id": 71,
+    "kanji": "疲れる",
+    "reading": "つかれる",
+    "meaning": "피곤하다",
+    "type": "동사"
+  },
+  {
+    "id": 72,
+    "kanji": "伝わる",
+    "reading": "つたわる",
+    "meaning": "전해지다",
+    "type": "동사"
+  },
+  {
+    "id": 73,
+    "kanji": "包む",
+    "reading": "つつむ",
+    "meaning": "싸다, 포장하다",
+    "type": "동사"
+  },
+  {
+    "id": 74,
+    "kanji": "勤める",
+    "reading": "つとめる",
+    "meaning": "근무하다",
+    "type": "동사"
+  },
+  {
+    "id": 75,
+    "kanji": "通る",
+    "reading": "とおる",
+    "meaning": "통과하다, 지나가다",
+    "type": "동사"
+  },
+  {
+    "id": 76,
+    "kanji": "解ける",
+    "reading": "とける",
+    "meaning": "(문제가) 풀리다, 해결되다",
+    "type": "동사"
+  },
+  {
+    "id": 77,
+    "kanji": "溶ける",
+    "reading": "とける",
+    "meaning": "녹다",
+    "type": "동사"
+  },
+  {
+    "id": 78,
+    "kanji": "閉じる",
+    "reading": "とじる",
+    "meaning": "(눈을) 감다, (책을) 덮다",
+    "type": "동사"
+  },
+  {
+    "id": 79,
+    "kanji": "怒鳴る",
+    "reading": "どなる",
+    "meaning": "고함치다, 호통치다",
+    "type": "동사"
+  },
+  {
+    "id": 80,
+    "kanji": "飛ぶ",
+    "reading": "とぶ",
+    "meaning": "날다",
+    "type": "동사"
+  },
+  {
+    "id": 81,
+    "kanji": "取り消す",
+    "reading": "とりけす",
+    "meaning": "취소하다",
+    "type": "동사"
+  },
+  {
+    "id": 82,
+    "kanji": "流れる",
+    "reading": "ながれる",
+    "meaning": "흐르다",
+    "type": "동사"
+  },
+  {
+    "id": 83,
+    "kanji": "泣く",
+    "reading": "なく",
+    "meaning": "울다",
+    "type": "동사"
+  },
+  {
+    "id": 84,
+    "kanji": "慰める",
+    "reading": "なぐさめる",
+    "meaning": "위로하다",
+    "type": "동사"
+  },
+  {
+    "id": 85,
+    "kanji": "投げる",
+    "reading": "なげる",
+    "meaning": "던지다",
+    "type": "동사"
+  },
+  {
+    "id": 86,
+    "kanji": "並ぶ",
+    "reading": "ならぶ",
+    "meaning": "한 줄로 서다, 늘어서다",
+    "type": "동사"
+  },
+  {
+    "id": 87,
+    "kanji": "似合う",
+    "reading": "にあう",
+    "meaning": "어울리다",
+    "type": "동사"
+  },
+  {
+    "id": 88,
+    "kanji": "握る",
+    "reading": "にぎる",
+    "meaning": "(손에 꽉) 쥐다",
+    "type": "동사"
+  },
+  {
+    "id": 89,
+    "kanji": "逃げる",
+    "reading": "にげる",
+    "meaning": "도망치다",
+    "type": "동사"
+  },
+  {
+    "id": 90,
+    "kanji": "濡れる",
+    "reading": "ぬれる",
+    "meaning": "젖다",
+    "type": "동사"
+  },
+  {
+    "id": 91,
+    "kanji": "願う",
+    "reading": "ねがう",
+    "meaning": "바라다, 원하다",
+    "type": "동사"
+  },
+  {
+    "id": 92,
+    "kanji": "眠る",
+    "reading": "ねむる",
+    "meaning": "잠들다, 자다",
+    "type": "동사"
+  },
+  {
+    "id": 93,
+    "kanji": "残る",
+    "reading": "のこる",
+    "meaning": "남다",
+    "type": "동사"
+  },
+  {
+    "id": 94,
+    "kanji": "延ばす",
+    "reading": "のばす",
+    "meaning": "(시일을) 연장시키다, 미루다",
+    "type": "동사"
+  },
+  {
+    "id": 95,
+    "kanji": "生える",
+    "reading": "はえる",
+    "meaning": "(수염, 풀 등이) 나다, 자라다",
+    "type": "동사"
+  },
+  {
+    "id": 96,
+    "kanji": "測る",
+    "reading": "はかる",
+    "meaning": "(길이, 높이, 속도 등을) 측정하다",
+    "type": "동사"
+  },
+  {
+    "id": 97,
+    "kanji": "量る",
+    "reading": "はかる",
+    "meaning": "(무게, 중량 등을) 측정하다",
+    "type": "동사"
+  },
+  {
+    "id": 98,
+    "kanji": "運ぶ",
+    "reading": "はこぶ",
+    "meaning": "운반하다",
+    "type": "동사"
+  },
+  {
+    "id": 99,
+    "kanji": "離す",
+    "reading": "はなす",
+    "meaning": "떼다, 놓치다",
+    "type": "동사"
+  },
+  {
+    "id": 100,
+    "kanji": "冷える",
+    "reading": "ひえる",
+    "meaning": "차가워지다",
+    "type": "동사"
+  },
+  {
+    "id": 101,
+    "kanji": "光る",
+    "reading": "ひかる",
+    "meaning": "빛나다",
+    "type": "동사"
+  },
+  {
+    "id": 102,
+    "kanji": "引き受ける",
+    "reading": "ひきうける",
+    "meaning": "받아들이다",
+    "type": "동사"
+  },
+  {
+    "id": 103,
+    "kanji": "拾う",
+    "reading": "ひろう",
+    "meaning": "줍다",
+    "type": "동사"
+  },
+  {
+    "id": 104,
+    "kanji": "拭く",
+    "reading": "ふく",
+    "meaning": "닦다",
+    "type": "동사"
+  },
+  {
+    "id": 105,
+    "kanji": "防ぐ",
+    "reading": "ふせぐ",
+    "meaning": "막다, 방지하다",
+    "type": "동사"
+  },
+  {
+    "id": 106,
+    "kanji": "触れる",
+    "reading": "ふれる",
+    "meaning": "닿다, 만지다",
+    "type": "동사"
+  },
+  {
+    "id": 107,
+    "kanji": "干す",
+    "reading": "ほす",
+    "meaning": "말리다, 건조시키다, 널다",
+    "type": "동사"
+  },
+  {
+    "id": 108,
+    "kanji": "曲げる",
+    "reading": "まげる",
+    "meaning": "구부리다",
+    "type": "동사"
+  },
+  {
+    "id": 109,
+    "kanji": "混ぜる",
+    "reading": "まぜる",
+    "meaning": "섞다",
+    "type": "동사"
+  },
+  {
+    "id": 110,
+    "kanji": "待ち合わせる",
+    "reading": "まちあわせる",
+    "meaning": "만나기로 하다",
+    "type": "동사"
+  },
+  {
+    "id": 111,
+    "kanji": "学ぶ",
+    "reading": "まなぶ",
+    "meaning": "배우다",
+    "type": "동사"
+  },
+  {
+    "id": 112,
+    "kanji": "間に合う",
+    "reading": "まにあう",
+    "meaning": "시간에 대다, 시간에 맞추다",
+    "type": "동사"
+  },
+  {
+    "id": 113,
+    "kanji": "守る",
+    "reading": "まもる",
+    "meaning": "지키다",
+    "type": "동사"
+  },
+  {
+    "id": 114,
+    "kanji": "回す",
+    "reading": "まわす",
+    "meaning": "돌리다",
+    "type": "동사"
+  },
+  {
+    "id": 115,
+    "kanji": "見つける",
+    "reading": "みつける",
+    "meaning": "발견하다, 찾다",
+    "type": "동사"
+  },
+  {
+    "id": 116,
+    "kanji": "結ぶ",
+    "reading": "むすぶ",
+    "meaning": "잇다, 묶다, 맺다",
+    "type": "동사"
+  },
+  {
+    "id": 117,
+    "kanji": "申し込む",
+    "reading": "もうしこむ",
+    "meaning": "신청하다",
+    "type": "동사"
+  },
+  {
+    "id": 118,
+    "kanji": "燃える",
+    "reading": "もえる",
+    "meaning": "타다",
+    "type": "동사"
+  },
+  {
+    "id": 119,
+    "kanji": "焼く",
+    "reading": "やく",
+    "meaning": "굽다",
+    "type": "동사"
+  },
+  {
+    "id": 120,
+    "kanji": "破る",
+    "reading": "やぶる",
+    "meaning": "깨다, 찢다, 어기다",
+    "type": "동사"
+  },
+  {
+    "id": 121,
+    "kanji": "破れる",
+    "reading": "やぶれる",
+    "meaning": "깨지다, 찢어지다",
+    "type": "동사"
+  },
+  {
+    "id": 122,
+    "kanji": "許す",
+    "reading": "ゆるす",
+    "meaning": "허락하다, 용서하다",
+    "type": "동사"
+  },
+  {
+    "id": 123,
+    "kanji": "揺れる",
+    "reading": "ゆれる",
+    "meaning": "흔들리다",
+    "type": "동사"
+  },
+  {
+    "id": 124,
+    "kanji": "汚れる",
+    "reading": "よごれる",
+    "meaning": "더러워지다",
+    "type": "동사"
+  },
+  {
+    "id": 125,
+    "kanji": "呼びかける",
+    "reading": "よびかける",
+    "meaning": "호소하다, 당부하다",
+    "type": "동사"
+  },
+  {
+    "id": 126,
+    "kanji": "渡す",
+    "reading": "わたす",
+    "meaning": "건네다",
+    "type": "동사"
+  },
+  {
+    "id": 127,
+    "kanji": "割れる",
+    "reading": "われる",
+    "meaning": "나뉘다, 깨지다",
+    "type": "동사"
+  },
+  {
+    "id": 128,
+    "kanji": "浅い",
+    "reading": "あさい",
+    "meaning": "얕다",
+    "type": "い형용사"
+  },
+  {
+    "id": 129,
+    "kanji": "厚い",
+    "reading": "あつい",
+    "meaning": "두껍다",
+    "type": "い형용사"
+  },
+  {
+    "id": 130,
+    "kanji": "甘い",
+    "reading": "あまい",
+    "meaning": "달다, 엄하지 않다",
+    "type": "い형용사"
+  },
+  {
+    "id": 131,
+    "kanji": "怪しい",
+    "reading": "あやしい",
+    "meaning": "수상하다",
+    "type": "い형용사"
+  },
+  {
+    "id": 132,
+    "kanji": "薄い",
+    "reading": "うすい",
+    "meaning": "얇다, 엷다",
+    "type": "い형용사"
+  },
+  {
+    "id": 133,
+    "kanji": "美しい",
+    "reading": "うつくしい",
+    "meaning": "아름답다",
+    "type": "い형용사"
+  },
+  {
+    "id": 134,
+    "kanji": "偉い",
+    "reading": "えらい",
+    "meaning": "훌륭하다, 위대하다",
+    "type": "い형용사"
+  },
+  {
+    "id": 135,
+    "kanji": "惜しい",
+    "reading": "おしい",
+    "meaning": "아깝다, 애석하다",
+    "type": "い형용사"
+  },
+  {
+    "id": 136,
+    "kanji": "悲しい",
+    "reading": "かなしい",
+    "meaning": "슬프다",
+    "type": "い형용사"
+  },
+  {
+    "id": 137,
+    "kanji": "辛い",
+    "reading": "からい",
+    "meaning": "맵다",
+    "type": "い형용사"
+  },
+  {
+    "id": 138,
+    "kanji": "汚い",
+    "reading": "きたない",
+    "meaning": "더럽다, 지저분하다",
+    "type": "い형용사"
+  },
+  {
+    "id": 139,
+    "kanji": "厳しい",
+    "reading": "きびしい",
+    "meaning": "엄격하다",
+    "type": "い형용사"
+  },
+  {
+    "id": 140,
+    "kanji": "暗い",
+    "reading": "くらい",
+    "meaning": "어둡다",
+    "type": "い형용사"
+  },
+  {
+    "id": 141,
+    "kanji": "苦しい",
+    "reading": "くるしい",
+    "meaning": "힘들다",
+    "type": "い형용사"
+  },
+  {
+    "id": 142,
+    "kanji": "詳しい",
+    "reading": "くわしい",
+    "meaning": "자세하다, 상세하다",
+    "type": "い형용사"
+  },
+  {
+    "id": 143,
+    "kanji": "恋しい",
+    "reading": "こいしい",
+    "meaning": "그립다",
+    "type": "い형용사"
+  },
+  {
+    "id": 144,
+    "kanji": "細かい",
+    "reading": "こまかい",
+    "meaning": "잘다, 작다, 세세하다",
+    "type": "い형용사"
+  },
+  {
+    "id": 145,
+    "kanji": "親しい",
+    "reading": "したしい",
+    "meaning": "친하다",
+    "type": "い형용사"
+  },
+  {
+    "id": 146,
+    "kanji": "懐かしい",
+    "reading": "なつかしい",
+    "meaning": "그립다",
+    "type": "い형용사"
+  },
+  {
+    "id": 147,
+    "kanji": "深い",
+    "reading": "ふかい",
+    "meaning": "깊다",
+    "type": "い형용사"
+  },
+  {
+    "id": 148,
+    "kanji": "細い",
+    "reading": "ほそい",
+    "meaning": "가늘다",
+    "type": "い형용사"
+  },
+  {
+    "id": 149,
+    "kanji": "貧しい",
+    "reading": "まずしい",
+    "meaning": "가난하다",
+    "type": "い형용사"
+  },
+  {
+    "id": 150,
+    "kanji": "丸い",
+    "reading": "まるい",
+    "meaning": "둥글다",
+    "type": "い형용사"
+  },
+  {
+    "id": 151,
+    "kanji": "短い",
+    "reading": "みじかい",
+    "meaning": "짧다",
+    "type": "い형용사"
+  },
+  {
+    "id": 152,
+    "kanji": "易しい",
+    "reading": "やさしい",
+    "meaning": "쉽다",
+    "type": "い형용사"
+  },
+  {
+    "id": 153,
+    "kanji": "優しい",
+    "reading": "やさしい",
+    "meaning": "상냥하다",
+    "type": "い형용사"
+  },
+  {
+    "id": 154,
+    "kanji": "緩い",
+    "reading": "ゆるい",
+    "meaning": "느슨하다, 엄하지 않다",
+    "type": "い형용사"
+  },
+  {
+    "id": 155,
+    "kanji": "若い",
+    "reading": "わかい",
+    "meaning": "젊다",
+    "type": "い형용사"
+  },
+  {
+    "id": 156,
+    "kanji": "一般的だ",
+    "reading": "いっぱんてきだ",
+    "meaning": "일반적이다",
+    "type": "な형용사"
+  },
+  {
+    "id": 157,
+    "kanji": "主だ",
+    "reading": "おもだ",
+    "meaning": "주되다",
+    "type": "な형용사"
+  },
+  {
+    "id": 158,
+    "kanji": "確実だ",
+    "reading": "かくじつだ",
+    "meaning": "확실하다",
+    "type": "な형용사"
+  },
+  {
+    "id": 159,
+    "kanji": "感情的だ",
+    "reading": "かんじょうてきだ",
+    "meaning": "감정적이다",
+    "type": "な형용사"
+  },
+  {
+    "id": 160,
+    "kanji": "簡単だ",
+    "reading": "かんたんだ",
+    "meaning": "간단하다",
+    "type": "な형용사"
+  },
+  {
+    "id": 161,
+    "kanji": "具体的だ",
+    "reading": "ぐたいてきだ",
+    "meaning": "구체적이다",
+    "type": "な형용사"
+  },
+  {
+    "id": 162,
+    "kanji": "盛んだ",
+    "reading": "さかんだ",
+    "meaning": "활발하다, 성행하다",
+    "type": "な형용사"
+  },
+  {
+    "id": 163,
+    "kanji": "実用的だ",
+    "reading": "じつようてきだ",
+    "meaning": "실용적이다",
+    "type": "な형용사"
+  },
+  {
+    "id": 164,
+    "kanji": "重要だ",
+    "reading": "じゅうようだ",
+    "meaning": "중요하다",
+    "type": "な형용사"
+  },
+  {
+    "id": 165,
+    "kanji": "主要だ",
+    "reading": "しゅようだ",
+    "meaning": "주요하다",
+    "type": "な형용사"
+  },
+  {
+    "id": 166,
+    "kanji": "正直だ",
+    "reading": "しょうじきだ",
+    "meaning": "정직하다",
+    "type": "な형용사"
+  },
+  {
+    "id": 167,
+    "kanji": "新鮮だ",
+    "reading": "しんせんだ",
+    "meaning": "신선하다",
+    "type": "な형용사"
+  },
+  {
+    "id": 168,
+    "kanji": "正確だ",
+    "reading": "せいかくだ",
+    "meaning": "정확하다",
+    "type": "な형용사"
+  },
+  {
+    "id": 169,
+    "kanji": "清潔だ",
+    "reading": "せいけつだ",
+    "meaning": "청결하다",
+    "type": "な형용사"
+  },
+  {
+    "id": 170,
+    "kanji": "積極的だ",
+    "reading": "せっきょくてきだ",
+    "meaning": "적극적이다",
+    "type": "な형용사"
+  },
+  {
+    "id": 171,
+    "kanji": "退屈だ",
+    "reading": "たいくつだ",
+    "meaning": "따분하다",
+    "type": "な형용사"
+  },
+  {
+    "id": 172,
+    "kanji": "代表的だ",
+    "reading": "だいひょうてきだ",
+    "meaning": "대표적이다",
+    "type": "な형용사"
+  },
+  {
+    "id": 173,
+    "kanji": "短気だ",
+    "reading": "たんきだ",
+    "meaning": "성미가 급하다",
+    "type": "な형용사"
+  },
+  {
+    "id": 174,
+    "kanji": "単純だ",
+    "reading": "たんじゅんだ",
+    "meaning": "단순하다",
+    "type": "な형용사"
+  },
+  {
+    "id": 175,
+    "kanji": "得意だ",
+    "reading": "とくいだ",
+    "meaning": "잘한다, 숙련되다",
+    "type": "な형용사"
+  },
+  {
+    "id": 176,
+    "kanji": "苦手だ",
+    "reading": "にがてだ",
+    "meaning": "서투르다, 질색이다",
+    "type": "な형용사"
+  },
+  {
+    "id": 177,
+    "kanji": "派手だ",
+    "reading": "はでだ",
+    "meaning": "화려하다",
+    "type": "な형용사"
+  },
+  {
+    "id": 178,
+    "kanji": "不安だ",
+    "reading": "ふあんだ",
+    "meaning": "불안하다",
+    "type": "な형용사"
+  },
+  {
+    "id": 179,
+    "kanji": "複雑だ",
+    "reading": "ふくざつだ",
+    "meaning": "복잡하다",
+    "type": "な형용사"
+  },
+  {
+    "id": 180,
+    "kanji": "無事だ",
+    "reading": "ぶじだ",
+    "meaning": "무사하다",
+    "type": "な형용사"
+  },
+  {
+    "id": 181,
+    "kanji": "立派だ",
+    "reading": "りっぱだ",
+    "meaning": "훌륭하다",
+    "type": "な형용사"
+  },
+  {
+    "id": 182,
+    "kanji": "合図",
+    "reading": "あいず",
+    "meaning": "신호",
+    "type": "명사"
+  },
+  {
+    "id": 183,
+    "kanji": "相手",
+    "reading": "あいて",
+    "meaning": "상대방",
+    "type": "명사"
+  },
+  {
+    "id": 184,
+    "kanji": "穴",
+    "reading": "あな",
+    "meaning": "구멍",
+    "type": "명사"
+  },
+  {
+    "id": 185,
+    "kanji": "油",
+    "reading": "あぶら",
+    "meaning": "기름",
+    "type": "명사"
+  },
+  {
+    "id": 186,
+    "kanji": "泡",
+    "reading": "あわ",
+    "meaning": "거품",
+    "type": "명사"
+  },
+  {
+    "id": 187,
+    "kanji": "以下",
+    "reading": "いか",
+    "meaning": "이하",
+    "type": "명사"
+  },
+  {
+    "id": 188,
+    "kanji": "息",
+    "reading": "いき",
+    "meaning": "숨, 호흡",
+    "type": "명사"
+  },
+  {
+    "id": 189,
+    "kanji": "行き先",
+    "reading": "いきさき",
+    "meaning": "목적지, 행선지",
+    "type": "명사"
+  },
+  {
+    "id": 190,
+    "kanji": "以降",
+    "reading": "いこう",
+    "meaning": "이후",
+    "type": "명사"
+  },
+  {
+    "id": 191,
+    "kanji": "意識",
+    "reading": "いしき",
+    "meaning": "의식",
+    "type": "명사"
+  },
+  {
+    "id": 192,
+    "kanji": "板",
+    "reading": "いた",
+    "meaning": "판자, 널빤지",
+    "type": "명사"
+  },
+  {
+    "id": 193,
+    "kanji": "位置",
+    "reading": "いち",
+    "meaning": "위치",
+    "type": "명사"
+  },
+  {
+    "id": 194,
+    "kanji": "一秒",
+    "reading": "いちびょう",
+    "meaning": "1초",
+    "type": "명사"
+  },
+  {
+    "id": 195,
+    "kanji": "移転",
+    "reading": "いてん",
+    "meaning": "이전",
+    "type": "명사"
+  },
+  {
+    "id": 196,
+    "kanji": "移動",
+    "reading": "いどう",
+    "meaning": "이동",
+    "type": "명사"
+  },
+  {
+    "id": 197,
+    "kanji": "印象",
+    "reading": "いんしょう",
+    "meaning": "인상",
+    "type": "명사"
+  },
+  {
+    "id": 198,
+    "kanji": "右折",
+    "reading": "うせつ",
+    "meaning": "우회전",
+    "type": "명사"
+  },
+  {
+    "id": 199,
+    "kanji": "裏側",
+    "reading": "うらがわ",
+    "meaning": "뒤쪽, 안쪽",
+    "type": "명사"
+  },
+  {
+    "id": 200,
+    "kanji": "影響",
+    "reading": "えいきょう",
+    "meaning": "영향",
+    "type": "명사"
+  },
+  {
+    "id": 201,
+    "kanji": "栄養",
+    "reading": "えいよう",
+    "meaning": "영양",
+    "type": "명사"
+  },
+  {
+    "id": 202,
+    "kanji": "笑顔",
+    "reading": "えがお",
+    "meaning": "웃는 얼굴",
+    "type": "명사"
+  },
+  {
+    "id": 203,
+    "kanji": "枝",
+    "reading": "えだ",
+    "meaning": "가지",
+    "type": "명사"
+  },
+  {
+    "id": 204,
+    "kanji": "演奏",
+    "reading": "えんそう",
+    "meaning": "연주",
+    "type": "명사"
+  },
+  {
+    "id": 205,
+    "kanji": "お祝い",
+    "reading": "おいわい",
+    "meaning": "축하",
+    "type": "명사"
+  },
+  {
+    "id": 206,
+    "kanji": "応援",
+    "reading": "おうえん",
+    "meaning": "응원",
+    "type": "명사"
+  },
+  {
+    "id": 207,
+    "kanji": "横断",
+    "reading": "おうだん",
+    "meaning": "횡단",
+    "type": "명사"
+  },
+  {
+    "id": 208,
+    "kanji": "往復",
+    "reading": "おうふく",
+    "meaning": "왕복",
+    "type": "명사"
+  },
+  {
+    "id": 209,
+    "kanji": "応募",
+    "reading": "おうぼ",
+    "meaning": "응모",
+    "type": "명사"
+  },
+  {
+    "id": 210,
+    "kanji": "応用",
+    "reading": "おうよう",
+    "meaning": "응용",
+    "type": "명사"
+  },
+  {
+    "id": 211,
+    "kanji": "お代わり",
+    "reading": "おかわり",
+    "meaning": "한 그릇 더 먹음, 리필",
+    "type": "명사"
+  },
+  {
+    "id": 212,
+    "kanji": "お見舞い",
+    "reading": "おみまい",
+    "meaning": "병문안",
+    "type": "명사"
+  },
+  {
+    "id": 213,
+    "kanji": "温泉",
+    "reading": "おんせん",
+    "meaning": "온천",
+    "type": "명사"
+  },
+  {
+    "id": 214,
+    "kanji": "会計",
+    "reading": "かいけい",
+    "meaning": "회계, 계산",
+    "type": "명사"
+  },
+  {
+    "id": 215,
+    "kanji": "改札口",
+    "reading": "かいさつぐち",
+    "meaning": "개찰구",
+    "type": "명사"
+  },
+  {
+    "id": 216,
+    "kanji": "回収",
+    "reading": "かいしゅう",
+    "meaning": "회수",
+    "type": "명사"
+  },
+  {
+    "id": 217,
+    "kanji": "香り",
+    "reading": "かおり",
+    "meaning": "향기",
+    "type": "명사"
+  },
+  {
+    "id": 218,
+    "kanji": "各自",
+    "reading": "かくじ",
+    "meaning": "각자",
+    "type": "명사"
+  },
+  {
+    "id": 219,
+    "kanji": "各地",
+    "reading": "かくち",
+    "meaning": "각지",
+    "type": "명사"
+  },
+  {
+    "id": 220,
+    "kanji": "確認",
+    "reading": "かくにん",
+    "meaning": "확인",
+    "type": "명사"
+  },
+  {
+    "id": 221,
+    "kanji": "過去",
+    "reading": "かこ",
+    "meaning": "과거",
+    "type": "명사"
+  },
+  {
+    "id": 222,
+    "kanji": "数",
+    "reading": "かず",
+    "meaning": "수, 숫자",
+    "type": "명사"
+  },
+  {
+    "id": 223,
+    "kanji": "下線",
+    "reading": "かせん",
+    "meaning": "밑줄",
+    "type": "명사"
+  },
+  {
+    "id": 224,
+    "kanji": "肩",
+    "reading": "かた",
+    "meaning": "어깨",
+    "type": "명사"
+  },
+  {
+    "id": 225,
+    "kanji": "形",
+    "reading": "かたち",
+    "meaning": "형태, 모양",
+    "type": "명사"
+  },
+  {
+    "id": 226,
+    "kanji": "片方",
+    "reading": "かたほう",
+    "meaning": "한쪽",
+    "type": "명사"
+  },
+  {
+    "id": 227,
+    "kanji": "片道",
+    "reading": "かたみち",
+    "meaning": "편도",
+    "type": "명사"
+  },
+  {
+    "id": 228,
+    "kanji": "価値",
+    "reading": "かち",
+    "meaning": "가치",
+    "type": "명사"
+  },
+  {
+    "id": 229,
+    "kanji": "活気",
+    "reading": "かっき",
+    "meaning": "활기",
+    "type": "명사"
+  },
+  {
+    "id": 230,
+    "kanji": "楽器",
+    "reading": "がっき",
+    "meaning": "악기",
+    "type": "명사"
+  },
+  {
+    "id": 231,
+    "kanji": "活動",
+    "reading": "かつどう",
+    "meaning": "활동",
+    "type": "명사"
+  },
+  {
+    "id": 232,
+    "kanji": "仮定",
+    "reading": "かてい",
+    "meaning": "가정",
+    "type": "명사"
+  },
+  {
+    "id": 233,
+    "kanji": "我慢",
+    "reading": "がまん",
+    "meaning": "참음",
+    "type": "명사"
+  },
+  {
+    "id": 234,
+    "kanji": "空",
+    "reading": "から",
+    "meaning": "(내용물이 없이) 빔",
+    "type": "명사"
+  },
+  {
+    "id": 235,
+    "kanji": "皮",
+    "reading": "かわ",
+    "meaning": "껍질, 가죽",
+    "type": "명사"
+  },
+  {
+    "id": 236,
+    "kanji": "間隔",
+    "reading": "かんかく",
+    "meaning": "간격",
+    "type": "명사"
+  },
+  {
+    "id": 237,
+    "kanji": "感覚",
+    "reading": "かんかく",
+    "meaning": "감각",
+    "type": "명사"
+  },
+  {
+    "id": 238,
+    "kanji": "観客",
+    "reading": "かんきゃく",
+    "meaning": "관객",
+    "type": "명사"
+  },
+  {
+    "id": 239,
+    "kanji": "環境",
+    "reading": "かんきょう",
+    "meaning": "환경",
+    "type": "명사"
+  },
+  {
+    "id": 240,
+    "kanji": "関係",
+    "reading": "かんけい",
+    "meaning": "관계",
+    "type": "명사"
+  },
+  {
+    "id": 241,
+    "kanji": "感激",
+    "reading": "かんげき",
+    "meaning": "감격",
+    "type": "명사"
+  },
+  {
+    "id": 242,
+    "kanji": "観光",
+    "reading": "かんこう",
+    "meaning": "관광",
+    "type": "명사"
+  },
+  {
+    "id": 243,
+    "kanji": "観察",
+    "reading": "かんさつ",
+    "meaning": "관찰",
+    "type": "명사"
+  },
+  {
+    "id": 244,
+    "kanji": "関心",
+    "reading": "かんしん",
+    "meaning": "관심",
+    "type": "명사"
+  },
+  {
+    "id": 245,
+    "kanji": "完成",
+    "reading": "かんせい",
+    "meaning": "완성",
+    "type": "명사"
+  },
+  {
+    "id": 246,
+    "kanji": "機械",
+    "reading": "きかい",
+    "meaning": "기계",
+    "type": "명사"
+  },
+  {
+    "id": 247,
+    "kanji": "機会",
+    "reading": "きかい",
+    "meaning": "기회",
+    "type": "명사"
+  },
+  {
+    "id": 248,
+    "kanji": "期限",
+    "reading": "きげん",
+    "meaning": "기한",
+    "type": "명사"
+  },
+  {
+    "id": 249,
+    "kanji": "技術",
+    "reading": "ぎじゅつ",
+    "meaning": "기술",
+    "type": "명사"
+  },
+  {
+    "id": 250,
+    "kanji": "傷",
+    "reading": "きず",
+    "meaning": "상처",
+    "type": "명사"
+  },
+  {
+    "id": 251,
+    "kanji": "基礎",
+    "reading": "きそ",
+    "meaning": "기초",
+    "type": "명사"
+  },
+  {
+    "id": 252,
+    "kanji": "規則",
+    "reading": "きそく",
+    "meaning": "규칙",
+    "type": "명사"
+  },
+  {
+    "id": 253,
+    "kanji": "期待",
+    "reading": "きたい",
+    "meaning": "기대",
+    "type": "명사"
+  },
+  {
+    "id": 254,
+    "kanji": "帰宅",
+    "reading": "きたく",
+    "meaning": "귀가",
+    "type": "명사"
+  },
+  {
+    "id": 255,
+    "kanji": "切手",
+    "reading": "きって",
+    "meaning": "우표",
+    "type": "명사"
+  },
+  {
+    "id": 256,
+    "kanji": "記念",
+    "reading": "きねん",
+    "meaning": "기념",
+    "type": "명사"
+  },
+  {
+    "id": 257,
+    "kanji": "基本",
+    "reading": "きほん",
+    "meaning": "기본",
+    "type": "명사"
+  },
+  {
+    "id": 258,
+    "kanji": "逆",
+    "reading": "ぎゃく",
+    "meaning": "반대, 거꾸로임",
+    "type": "명사"
+  },
+  {
+    "id": 259,
+    "kanji": "休日",
+    "reading": "きゅうじつ",
+    "meaning": "휴일",
+    "type": "명사"
+  },
+  {
+    "id": 260,
+    "kanji": "教師",
+    "reading": "きょうし",
+    "meaning": "교사",
+    "type": "명사"
+  },
+  {
+    "id": 261,
+    "kanji": "競争",
+    "reading": "きょうそう",
+    "meaning": "경쟁",
+    "type": "명사"
+  },
+  {
+    "id": 262,
+    "kanji": "共通",
+    "reading": "きょうつう",
+    "meaning": "공통",
+    "type": "명사"
+  },
+  {
+    "id": 263,
+    "kanji": "興味",
+    "reading": "きょうみ",
+    "meaning": "흥미",
+    "type": "명사"
+  },
+  {
+    "id": 264,
+    "kanji": "協力",
+    "reading": "きょうりょく",
+    "meaning": "협력",
+    "type": "명사"
+  },
+  {
+    "id": 265,
+    "kanji": "距離",
+    "reading": "きょり",
+    "meaning": "거리",
+    "type": "명사"
+  },
+  {
+    "id": 266,
+    "kanji": "記録",
+    "reading": "きろく",
+    "meaning": "기록",
+    "type": "명사"
+  },
+  {
+    "id": 267,
+    "kanji": "禁煙",
+    "reading": "きんえん",
+    "meaning": "금연",
+    "type": "명사"
+  },
+  {
+    "id": 268,
+    "kanji": "禁止",
+    "reading": "きんし",
+    "meaning": "금지",
+    "type": "명사"
+  },
+  {
+    "id": 269,
+    "kanji": "首",
+    "reading": "くび",
+    "meaning": "목",
+    "type": "명사"
+  },
+  {
+    "id": 270,
+    "kanji": "工夫",
+    "reading": "くふう",
+    "meaning": "고안, 궁리",
+    "type": "명사"
+  },
+  {
+    "id": 271,
+    "kanji": "区分",
+    "reading": "くぶん",
+    "meaning": "구분",
+    "type": "명사"
+  },
+  {
+    "id": 272,
+    "kanji": "区別",
+    "reading": "くべつ",
+    "meaning": "구별",
+    "type": "명사"
+  },
+  {
+    "id": 273,
+    "kanji": "訓練",
+    "reading": "くんれん",
+    "meaning": "훈련",
+    "type": "명사"
+  },
+  {
+    "id": 274,
+    "kanji": "経営",
+    "reading": "けいえい",
+    "meaning": "경영",
+    "type": "명사"
+  },
+  {
+    "id": 275,
+    "kanji": "計画",
+    "reading": "けいかく",
+    "meaning": "계획",
+    "type": "명사"
+  },
+  {
+    "id": 276,
+    "kanji": "経験",
+    "reading": "けいけん",
+    "meaning": "경험",
+    "type": "명사"
+  },
+  {
+    "id": 277,
+    "kanji": "経済",
+    "reading": "けいざい",
+    "meaning": "경제",
+    "type": "명사"
+  },
+  {
+    "id": 278,
+    "kanji": "計算",
+    "reading": "けいさん",
+    "meaning": "계산",
+    "type": "명사"
+  },
+  {
+    "id": 279,
+    "kanji": "経由",
+    "reading": "けいゆ",
+    "meaning": "경유",
+    "type": "명사"
+  },
+  {
+    "id": 280,
+    "kanji": "外科",
+    "reading": "げか",
+    "meaning": "외과",
+    "type": "명사"
+  },
+  {
+    "id": 281,
+    "kanji": "景色",
+    "reading": "けしき",
+    "meaning": "경치",
+    "type": "명사"
+  },
+  {
+    "id": 282,
+    "kanji": "血液",
+    "reading": "けつえき",
+    "meaning": "혈액",
+    "type": "명사"
+  },
+  {
+    "id": 283,
+    "kanji": "欠席",
+    "reading": "けっせき",
+    "meaning": "결석",
+    "type": "명사"
+  },
+  {
+    "id": 284,
+    "kanji": "欠点",
+    "reading": "けってん",
+    "meaning": "결점",
+    "type": "명사"
+  },
+  {
+    "id": 285,
+    "kanji": "煙",
+    "reading": "けむり",
+    "meaning": "연기",
+    "type": "명사"
+  },
+  {
+    "id": 286,
+    "kanji": "原因",
+    "reading": "げんいん",
+    "meaning": "원인",
+    "type": "명사"
+  },
+  {
+    "id": 287,
+    "kanji": "研究",
+    "reading": "けんきゅう",
+    "meaning": "연구",
+    "type": "명사"
+  },
+  {
+    "id": 288,
+    "kanji": "現金",
+    "reading": "げんきん",
+    "meaning": "현금",
+    "type": "명사"
+  },
+  {
+    "id": 289,
+    "kanji": "健康",
+    "reading": "けんこう",
+    "meaning": "건강",
+    "type": "명사"
+  },
+  {
+    "id": 290,
+    "kanji": "検査",
+    "reading": "けんさ",
+    "meaning": "검사",
+    "type": "명사"
+  },
+  {
+    "id": 291,
+    "kanji": "現在",
+    "reading": "げんざい",
+    "meaning": "현재",
+    "type": "명사"
+  },
+  {
+    "id": 292,
+    "kanji": "減少",
+    "reading": "げんしょう",
+    "meaning": "감소",
+    "type": "명사"
+  },
+  {
+    "id": 293,
+    "kanji": "建設",
+    "reading": "けんせつ",
+    "meaning": "건설",
+    "type": "명사"
+  },
+  {
+    "id": 294,
+    "kanji": "見物",
+    "reading": "けんぶつ",
+    "meaning": "구경",
+    "type": "명사"
+  },
+  {
+    "id": 295,
+    "kanji": "原料",
+    "reading": "げんりょう",
+    "meaning": "원료",
+    "type": "명사"
+  },
+  {
+    "id": 296,
+    "kanji": "講演",
+    "reading": "こうえん",
+    "meaning": "강연",
+    "type": "명사"
+  },
+  {
+    "id": 297,
+    "kanji": "効果",
+    "reading": "こうか",
+    "meaning": "효과",
+    "type": "명사"
+  },
+  {
+    "id": 298,
+    "kanji": "合計",
+    "reading": "ごうけい",
+    "meaning": "합계",
+    "type": "명사"
+  },
+  {
+    "id": 299,
+    "kanji": "広告",
+    "reading": "こうこく",
+    "meaning": "광고",
+    "type": "명사"
+  },
+  {
+    "id": 300,
+    "kanji": "交代",
+    "reading": "こうたい",
+    "meaning": "교대",
+    "type": "명사"
+  },
+  {
+    "id": 301,
+    "kanji": "交替",
+    "reading": "こうたい",
+    "meaning": "교체",
+    "type": "명사"
+  },
+  {
+    "id": 302,
+    "kanji": "行動",
+    "reading": "こうどう",
+    "meaning": "행동",
+    "type": "명사"
+  },
+  {
+    "id": 303,
+    "kanji": "交流",
+    "reading": "こうりゅう",
+    "meaning": "교류",
+    "type": "명사"
+  },
+  {
+    "id": 304,
+    "kanji": "氷",
+    "reading": "こおり",
+    "meaning": "얼음",
+    "type": "명사"
+  },
+  {
+    "id": 305,
+    "kanji": "呼吸",
+    "reading": "こきゅう",
+    "meaning": "호흡",
+    "type": "명사"
+  },
+  {
+    "id": 306,
+    "kanji": "腰",
+    "reading": "こし",
+    "meaning": "허리",
+    "type": "명사"
+  },
+  {
+    "id": 307,
+    "kanji": "故障",
+    "reading": "こしょう",
+    "meaning": "고장",
+    "type": "명사"
+  },
+  {
+    "id": 308,
+    "kanji": "個人",
+    "reading": "こじん",
+    "meaning": "개인",
+    "type": "명사"
+  },
+  {
+    "id": 309,
+    "kanji": "粉",
+    "reading": "こな",
+    "meaning": "가루",
+    "type": "명사"
+  },
+  {
+    "id": 310,
+    "kanji": "米",
+    "reading": "こめ",
+    "meaning": "쌀",
+    "type": "명사"
+  },
+  {
+    "id": 311,
+    "kanji": "最終",
+    "reading": "さいしゅう",
+    "meaning": "최종",
+    "type": "명사"
+  },
+  {
+    "id": 312,
+    "kanji": "最上",
+    "reading": "さいじょう",
+    "meaning": "최상",
+    "type": "명사"
+  },
+  {
+    "id": 313,
+    "kanji": "材料",
+    "reading": "ざいりょう",
+    "meaning": "재료",
+    "type": "명사"
+  },
+  {
+    "id": 314,
+    "kanji": "坂道",
+    "reading": "さかみち",
+    "meaning": "비탈길",
+    "type": "명사"
+  },
+  {
+    "id": 315,
+    "kanji": "作業",
+    "reading": "さぎょう",
+    "meaning": "작업",
+    "type": "명사"
+  },
+  {
+    "id": 316,
+    "kanji": "作物",
+    "reading": "さくもつ",
+    "meaning": "작물, 농작물",
+    "type": "명사"
+  },
+  {
+    "id": 317,
+    "kanji": "雑誌",
+    "reading": "ざっし",
+    "meaning": "잡지",
+    "type": "명사"
+  },
+  {
+    "id": 318,
+    "kanji": "左右",
+    "reading": "さゆう",
+    "meaning": "좌우",
+    "type": "명사"
+  },
+  {
+    "id": 319,
+    "kanji": "参加",
+    "reading": "さんか",
+    "meaning": "참가",
+    "type": "명사"
+  },
+  {
+    "id": 320,
+    "kanji": "賛成",
+    "reading": "さんせい",
+    "meaning": "찬성",
+    "type": "명사"
+  },
+  {
+    "id": 321,
+    "kanji": "塩",
+    "reading": "しお",
+    "meaning": "소금",
+    "type": "명사"
+  },
+  {
+    "id": 322,
+    "kanji": "支給",
+    "reading": "しきゅう",
+    "meaning": "지급",
+    "type": "명사"
+  },
+  {
+    "id": 323,
+    "kanji": "資源",
+    "reading": "しげん",
+    "meaning": "자원",
+    "type": "명사"
+  },
+  {
+    "id": 324,
+    "kanji": "支出",
+    "reading": "ししゅつ",
+    "meaning": "지출",
+    "type": "명사"
+  },
+  {
+    "id": 325,
+    "kanji": "事情",
+    "reading": "じじょう",
+    "meaning": "사정",
+    "type": "명사"
+  },
+  {
+    "id": 326,
+    "kanji": "自信",
+    "reading": "じしん",
+    "meaning": "자신",
+    "type": "명사"
+  },
+  {
+    "id": 327,
+    "kanji": "姿勢",
+    "reading": "しせい",
+    "meaning": "자세",
+    "type": "명사"
+  },
+  {
+    "id": 328,
+    "kanji": "自然",
+    "reading": "しぜん",
+    "meaning": "자연",
+    "type": "명사"
+  },
+  {
+    "id": 329,
+    "kanji": "支度",
+    "reading": "したく",
+    "meaning": "준비, 채비",
+    "type": "명사"
+  },
+  {
+    "id": 330,
+    "kanji": "失業",
+    "reading": "しつぎょう",
+    "meaning": "실업",
+    "type": "명사"
+  },
+  {
+    "id": 331,
+    "kanji": "実力",
+    "reading": "じつりょく",
+    "meaning": "실력",
+    "type": "명사"
+  },
+  {
+    "id": 332,
+    "kanji": "指導",
+    "reading": "しどう",
+    "meaning": "지도",
+    "type": "명사"
+  },
+  {
+    "id": 333,
+    "kanji": "締め切り",
+    "reading": "しめきり",
+    "meaning": "마감",
+    "type": "명사"
+  },
+  {
+    "id": 334,
+    "kanji": "地面",
+    "reading": "じめん",
+    "meaning": "지면",
+    "type": "명사"
+  },
+  {
+    "id": 335,
+    "kanji": "地元",
+    "reading": "じもと",
+    "meaning": "출신 지역, 현지",
+    "type": "명사"
+  },
+  {
+    "id": 336,
+    "kanji": "集合",
+    "reading": "しゅうごう",
+    "meaning": "집합",
+    "type": "명사"
+  },
+  {
+    "id": 337,
+    "kanji": "収集",
+    "reading": "しゅうしゅう",
+    "meaning": "수집",
+    "type": "명사"
+  },
+  {
+    "id": 338,
+    "kanji": "渋滞",
+    "reading": "じゅうたい",
+    "meaning": "정체",
+    "type": "명사"
+  },
+  {
+    "id": 339,
+    "kanji": "集中",
+    "reading": "しゅうちゅう",
+    "meaning": "집중",
+    "type": "명사"
+  },
+  {
+    "id": 340,
+    "kanji": "修理",
+    "reading": "しゅうり",
+    "meaning": "수리",
+    "type": "명사"
+  },
+  {
+    "id": 341,
+    "kanji": "縮小",
+    "reading": "しゅくしょう",
+    "meaning": "축소",
+    "type": "명사"
+  },
+  {
+    "id": 342,
+    "kanji": "手術",
+    "reading": "しゅじゅつ",
+    "meaning": "수술",
+    "type": "명사"
+  },
+  {
+    "id": 343,
+    "kanji": "手段",
+    "reading": "しゅだん",
+    "meaning": "수단",
+    "type": "명사"
+  },
+  {
+    "id": 344,
+    "kanji": "主張",
+    "reading": "しゅちょう",
+    "meaning": "주장",
+    "type": "명사"
+  },
+  {
+    "id": 345,
+    "kanji": "出張",
+    "reading": "しゅっちょう",
+    "meaning": "출장",
+    "type": "명사"
+  },
+  {
+    "id": 346,
+    "kanji": "首都",
+    "reading": "しゅと",
+    "meaning": "수도",
+    "type": "명사"
+  },
+  {
+    "id": 347,
+    "kanji": "趣味",
+    "reading": "しゅみ",
+    "meaning": "취미",
+    "type": "명사"
+  },
+  {
+    "id": 348,
+    "kanji": "順番",
+    "reading": "じゅんばん",
+    "meaning": "순번",
+    "type": "명사"
+  },
+  {
+    "id": 349,
+    "kanji": "紹介",
+    "reading": "しょうかい",
+    "meaning": "소개",
+    "type": "명사"
+  },
+  {
+    "id": 350,
+    "kanji": "商業",
+    "reading": "しょうぎょう",
+    "meaning": "상업",
+    "type": "명사"
+  },
+  {
+    "id": 351,
+    "kanji": "条件",
+    "reading": "じょうけん",
+    "meaning": "조건",
+    "type": "명사"
+  },
+  {
+    "id": 352,
+    "kanji": "乗車",
+    "reading": "じょうしゃ",
+    "meaning": "승차",
+    "type": "명사"
+  },
+  {
+    "id": 353,
+    "kanji": "招待",
+    "reading": "しょうたい",
+    "meaning": "초대",
+    "type": "명사"
+  },
+  {
+    "id": 354,
+    "kanji": "商売",
+    "reading": "しょうばい",
+    "meaning": "장사",
+    "type": "명사"
+  },
+  {
+    "id": 355,
+    "kanji": "消費",
+    "reading": "しょうひ",
+    "meaning": "소비",
+    "type": "명사"
+  },
+  {
+    "id": 356,
+    "kanji": "商品",
+    "reading": "しょうひん",
+    "meaning": "상품",
+    "type": "명사"
+  },
+  {
+    "id": 357,
+    "kanji": "情報",
+    "reading": "じょうほう",
+    "meaning": "정보",
+    "type": "명사"
+  },
+  {
+    "id": 358,
+    "kanji": "証明",
+    "reading": "しょうめい",
+    "meaning": "증명",
+    "type": "명사"
+  },
+  {
+    "id": 359,
+    "kanji": "正面",
+    "reading": "しょうめん",
+    "meaning": "정면",
+    "type": "명사"
+  },
+  {
+    "id": 360,
+    "kanji": "植物",
+    "reading": "しょくぶつ",
+    "meaning": "식물",
+    "type": "명사"
+  },
+  {
+    "id": 361,
+    "kanji": "食器",
+    "reading": "しょっき",
+    "meaning": "식기",
+    "type": "명사"
+  },
+  {
+    "id": 362,
+    "kanji": "資料",
+    "reading": "しりょう",
+    "meaning": "자료",
+    "type": "명사"
+  },
+  {
+    "id": 363,
+    "kanji": "進行",
+    "reading": "しんこう",
+    "meaning": "진행",
+    "type": "명사"
+  },
+  {
+    "id": 364,
+    "kanji": "申請",
+    "reading": "しんせい",
+    "meaning": "신청",
+    "type": "명사"
+  },
+  {
+    "id": 365,
+    "kanji": "進歩",
+    "reading": "しんぽ",
+    "meaning": "진보",
+    "type": "명사"
+  },
+  {
+    "id": 366,
+    "kanji": "数字",
+    "reading": "すうじ",
+    "meaning": "숫자",
+    "type": "명사"
+  },
+  {
+    "id": 367,
+    "kanji": "頭痛",
+    "reading": "ずつう",
+    "meaning": "두통",
+    "type": "명사"
+  },
+  {
+    "id": 368,
+    "kanji": "砂",
+    "reading": "すな",
+    "meaning": "모래",
+    "type": "명사"
+  },
+  {
+    "id": 369,
+    "kanji": "正解",
+    "reading": "せいかい",
+    "meaning": "정답",
+    "type": "명사"
+  },
+  {
+    "id": 370,
+    "kanji": "性格",
+    "reading": "せいかく",
+    "meaning": "성격",
+    "type": "명사"
+  },
+  {
+    "id": 371,
+    "kanji": "税金",
+    "reading": "ぜいきん",
+    "meaning": "세금",
+    "type": "명사"
+  },
+  {
+    "id": 372,
+    "kanji": "制限",
+    "reading": "せいげん",
+    "meaning": "제한",
+    "type": "명사"
+  },
+  {
+    "id": 373,
+    "kanji": "成功",
+    "reading": "せいこう",
+    "meaning": "성공",
+    "type": "명사"
+  },
+  {
+    "id": 374,
+    "kanji": "正常",
+    "reading": "せいじょう",
+    "meaning": "정상",
+    "type": "명사"
+  },
+  {
+    "id": 375,
+    "kanji": "成績",
+    "reading": "せいせき",
+    "meaning": "성적",
+    "type": "명사"
+  },
+  {
+    "id": 376,
+    "kanji": "整理",
+    "reading": "せいり",
+    "meaning": "정리",
+    "type": "명사"
+  },
+  {
+    "id": 377,
+    "kanji": "石油",
+    "reading": "せきゆ",
+    "meaning": "석유",
+    "type": "명사"
+  },
+  {
+    "id": 378,
+    "kanji": "選手",
+    "reading": "せんしゅ",
+    "meaning": "선수",
+    "type": "명사"
+  },
+  {
+    "id": 379,
+    "kanji": "洗濯",
+    "reading": "せんたく",
+    "meaning": "세탁, 빨래",
+    "type": "명사"
+  },
+  {
+    "id": 380,
+    "kanji": "宣伝",
+    "reading": "せんでん",
+    "meaning": "선전",
+    "type": "명사"
+  },
+  {
+    "id": 381,
+    "kanji": "専門",
+    "reading": "せんもん",
+    "meaning": "전문",
+    "type": "명사"
+  },
+  {
+    "id": 382,
+    "kanji": "想像",
+    "reading": "そうぞう",
+    "meaning": "상상",
+    "type": "명사"
+  },
+  {
+    "id": 383,
+    "kanji": "早退",
+    "reading": "そうたい",
+    "meaning": "조퇴",
+    "type": "명사"
+  },
+  {
+    "id": 384,
+    "kanji": "相談",
+    "reading": "そうだん",
+    "meaning": "상담",
+    "type": "명사"
+  },
+  {
+    "id": 385,
+    "kanji": "速度",
+    "reading": "そくど",
+    "meaning": "속도",
+    "type": "명사"
+  },
+  {
+    "id": 386,
+    "kanji": "底",
+    "reading": "そこ",
+    "meaning": "바닥",
+    "type": "명사"
+  },
+  {
+    "id": 387,
+    "kanji": "卒業",
+    "reading": "そつぎょう",
+    "meaning": "졸업",
+    "type": "명사"
+  },
+  {
+    "id": 388,
+    "kanji": "存在",
+    "reading": "そんざい",
+    "meaning": "존재",
+    "type": "명사"
+  },
+  {
+    "id": 389,
+    "kanji": "大会",
+    "reading": "たいかい",
+    "meaning": "대회",
+    "type": "명사"
+  },
+  {
+    "id": 390,
+    "kanji": "代金",
+    "reading": "だいきん",
+    "meaning": "대금",
+    "type": "명사"
+  },
+  {
+    "id": 391,
+    "kanji": "滞在",
+    "reading": "たいざい",
+    "meaning": "체재",
+    "type": "명사"
+  },
+  {
+    "id": 392,
+    "kanji": "台所",
+    "reading": "だいどころ",
+    "meaning": "부엌",
+    "type": "명사"
+  },
+  {
+    "id": 393,
+    "kanji": "台風",
+    "reading": "たいふう",
+    "meaning": "태풍",
+    "type": "명사"
+  },
+  {
+    "id": 394,
+    "kanji": "体力",
+    "reading": "たいりょく",
+    "meaning": "체력",
+    "type": "명사"
+  },
+  {
+    "id": 395,
+    "kanji": "他人",
+    "reading": "たにん",
+    "meaning": "타인",
+    "type": "명사"
+  },
+  {
+    "id": 396,
+    "kanji": "誕生",
+    "reading": "たんじょう",
+    "meaning": "탄생",
+    "type": "명사"
+  },
+  {
+    "id": 397,
+    "kanji": "団体",
+    "reading": "だんたい",
+    "meaning": "단체",
+    "type": "명사"
+  },
+  {
+    "id": 398,
+    "kanji": "遅刻",
+    "reading": "ちこく",
+    "meaning": "지각",
+    "type": "명사"
+  },
+  {
+    "id": 399,
+    "kanji": "中古",
+    "reading": "ちゅうこ",
+    "meaning": "중고",
+    "type": "명사"
+  },
+  {
+    "id": 400,
+    "kanji": "駐車",
+    "reading": "ちゅうしゃ",
+    "meaning": "주차",
+    "type": "명사"
+  },
+  {
+    "id": 401,
+    "kanji": "調子",
+    "reading": "ちょうし",
+    "meaning": "(몸, 기계) 상태",
+    "type": "명사"
+  },
+  {
+    "id": 402,
+    "kanji": "朝食",
+    "reading": "ちょうしょく",
+    "meaning": "조식",
+    "type": "명사"
+  },
+  {
+    "id": 403,
+    "kanji": "貯金",
+    "reading": "ちょきん",
+    "meaning": "저금",
+    "type": "명사"
+  },
+  {
+    "id": 404,
+    "kanji": "直接",
+    "reading": "ちょくせつ",
+    "meaning": "직접",
+    "type": "명사"
+  },
+  {
+    "id": 405,
+    "kanji": "通勤",
+    "reading": "つうきん",
+    "meaning": "통근",
+    "type": "명사"
+  },
+  {
+    "id": 406,
+    "kanji": "通訳",
+    "reading": "つうやく",
+    "meaning": "통역",
+    "type": "명사"
+  },
+  {
+    "id": 407,
+    "kanji": "都合",
+    "reading": "つごう",
+    "meaning": "사정, 형편",
+    "type": "명사"
+  },
+  {
+    "id": 408,
+    "kanji": "停電",
+    "reading": "ていでん",
+    "meaning": "정전",
+    "type": "명사"
+  },
+  {
+    "id": 409,
+    "kanji": "伝言",
+    "reading": "でんごん",
+    "meaning": "전언, 메시지",
+    "type": "명사"
+  },
+  {
+    "id": 410,
+    "kanji": "天井",
+    "reading": "てんじょう",
+    "meaning": "천정",
+    "type": "명사"
+  },
+  {
+    "id": 411,
+    "kanji": "動作",
+    "reading": "どうさ",
+    "meaning": "동작",
+    "type": "명사"
+  },
+  {
+    "id": 412,
+    "kanji": "当日",
+    "reading": "とうじつ",
+    "meaning": "당일",
+    "type": "명사"
+  },
+  {
+    "id": 413,
+    "kanji": "登場",
+    "reading": "とうじょう",
+    "meaning": "등장",
+    "type": "명사"
+  },
+  {
+    "id": 414,
+    "kanji": "到着",
+    "reading": "とうちゃく",
+    "meaning": "도착",
+    "type": "명사"
+  },
+  {
+    "id": 415,
+    "kanji": "登録",
+    "reading": "とうろく",
+    "meaning": "등록",
+    "type": "명사"
+  },
+  {
+    "id": 416,
+    "kanji": "独身",
+    "reading": "どくしん",
+    "meaning": "독신",
+    "type": "명사"
+  },
+  {
+    "id": 417,
+    "kanji": "特徴",
+    "reading": "とくちょう",
+    "meaning": "특징",
+    "type": "명사"
+  },
+  {
+    "id": 418,
+    "kanji": "独立",
+    "reading": "どくりつ",
+    "meaning": "독립",
+    "type": "명사"
+  },
+  {
+    "id": 419,
+    "kanji": "登山",
+    "reading": "とざん",
+    "meaning": "등산",
+    "type": "명사"
+  },
+  {
+    "id": 420,
+    "kanji": "途中",
+    "reading": "とちゅう",
+    "meaning": "도중",
+    "type": "명사"
+  },
+  {
+    "id": 421,
+    "kanji": "努力",
+    "reading": "どりょく",
+    "meaning": "노력",
+    "type": "명사"
+  },
+  {
+    "id": 422,
+    "kanji": "内緒",
+    "reading": "ないしょ",
+    "meaning": "비밀",
+    "type": "명사"
+  },
+  {
+    "id": 423,
+    "kanji": "内容",
+    "reading": "ないよう",
+    "meaning": "내용",
+    "type": "명사"
+  },
+  {
+    "id": 424,
+    "kanji": "中身",
+    "reading": "なかみ",
+    "meaning": "속, 내용물",
+    "type": "명사"
+  },
+  {
+    "id": 425,
+    "kanji": "波",
+    "reading": "なみ",
+    "meaning": "파도",
+    "type": "명사"
+  },
+  {
+    "id": 426,
+    "kanji": "涙",
+    "reading": "なみだ",
+    "meaning": "눈물",
+    "type": "명사"
+  },
+  {
+    "id": 427,
+    "kanji": "荷物",
+    "reading": "にもつ",
+    "meaning": "짐",
+    "type": "명사"
+  },
+  {
+    "id": 428,
+    "kanji": "人間",
+    "reading": "にんげん",
+    "meaning": "인간",
+    "type": "명사"
+  },
+  {
+    "id": 429,
+    "kanji": "値段",
+    "reading": "ねだん",
+    "meaning": "가격",
+    "type": "명사"
+  },
+  {
+    "id": 430,
+    "kanji": "根",
+    "reading": "ね",
+    "meaning": "뿌리",
+    "type": "명사"
+  },
+  {
+    "id": 431,
+    "kanji": "年中",
+    "reading": "ねんじゅう",
+    "meaning": "연중",
+    "type": "명사"
+  },
+  {
+    "id": 432,
+    "kanji": "農業",
+    "reading": "のうぎょう",
+    "meaning": "농업",
+    "type": "명사"
+  },
+  {
+    "id": 433,
+    "kanji": "歯",
+    "reading": "は",
+    "meaning": "이, 치아",
+    "type": "명사"
+  },
+  {
+    "id": 434,
+    "kanji": "葉",
+    "reading": "は",
+    "meaning": "잎",
+    "type": "명사"
+  },
+  {
+    "id": 435,
+    "kanji": "～倍",
+    "reading": "ばい",
+    "meaning": "~배",
+    "type": "명사"
+  },
+  {
+    "id": 436,
+    "kanji": "発生",
+    "reading": "はっせい",
+    "meaning": "발생",
+    "type": "명사"
+  },
+  {
+    "id": 437,
+    "kanji": "発展",
+    "reading": "はってん",
+    "meaning": "발전",
+    "type": "명사"
+  },
+  {
+    "id": 438,
+    "kanji": "発表",
+    "reading": "はっぴょう",
+    "meaning": "발표",
+    "type": "명사"
+  },
+  {
+    "id": 439,
+    "kanji": "反対",
+    "reading": "はんたい",
+    "meaning": "반대",
+    "type": "명사"
+  },
+  {
+    "id": 440,
+    "kanji": "販売",
+    "reading": "はんばい",
+    "meaning": "판매",
+    "type": "명사"
+  },
+  {
+    "id": 441,
+    "kanji": "比較",
+    "reading": "ひかく",
+    "meaning": "비교",
+    "type": "명사"
+  },
+  {
+    "id": 442,
+    "kanji": "光",
+    "reading": "ひかり",
+    "meaning": "빛",
+    "type": "명사"
+  },
+  {
+    "id": 443,
+    "kanji": "否定",
+    "reading": "ひてい",
+    "meaning": "부정",
+    "type": "명사"
+  },
+  {
+    "id": 444,
+    "kanji": "表示",
+    "reading": "ひょうじ",
+    "meaning": "표시",
+    "type": "명사"
+  },
+  {
+    "id": 445,
+    "kanji": "表面",
+    "reading": "ひょうめん",
+    "meaning": "표면",
+    "type": "명사"
+  },
+  {
+    "id": 446,
+    "kanji": "風景",
+    "reading": "ふうけい",
+    "meaning": "풍경",
+    "type": "명사"
+  },
+  {
+    "id": 447,
+    "kanji": "複数",
+    "reading": "ふくすう",
+    "meaning": "복수",
+    "type": "명사"
+  },
+  {
+    "id": 448,
+    "kanji": "袋",
+    "reading": "ふくろ",
+    "meaning": "주머니, 봉지",
+    "type": "명사"
+  },
+  {
+    "id": 449,
+    "kanji": "物価",
+    "reading": "ぶっか",
+    "meaning": "물가",
+    "type": "명사"
+  },
+  {
+    "id": 450,
+    "kanji": "沸騰",
+    "reading": "ふっとう",
+    "meaning": "비등, 물이 끓음",
+    "type": "명사"
+  },
+  {
+    "id": 451,
+    "kanji": "布団",
+    "reading": "ふとん",
+    "meaning": "이불",
+    "type": "명사"
+  },
+  {
+    "id": 452,
+    "kanji": "部分",
+    "reading": "ぶぶん",
+    "meaning": "부분",
+    "type": "명사"
+  },
+  {
+    "id": 453,
+    "kanji": "文章",
+    "reading": "ぶんしょう",
+    "meaning": "문장",
+    "type": "명사"
+  },
+  {
+    "id": 454,
+    "kanji": "分類",
+    "reading": "ぶんるい",
+    "meaning": "분류",
+    "type": "명사"
+  },
+  {
+    "id": 455,
+    "kanji": "平均",
+    "reading": "へいきん",
+    "meaning": "평균",
+    "type": "명사"
+  },
+  {
+    "id": 456,
+    "kanji": "変化",
+    "reading": "へんか",
+    "meaning": "변화",
+    "type": "명사"
+  },
+  {
+    "id": 457,
+    "kanji": "貿易",
+    "reading": "ぼうえき",
+    "meaning": "무역",
+    "type": "명사"
+  },
+  {
+    "id": 458,
+    "kanji": "方向",
+    "reading": "ほうこう",
+    "meaning": "방향",
+    "type": "명사"
+  },
+  {
+    "id": 459,
+    "kanji": "方法",
+    "reading": "ほうほう",
+    "meaning": "방법",
+    "type": "명사"
+  },
+  {
+    "id": 460,
+    "kanji": "訪問",
+    "reading": "ほうもん",
+    "meaning": "방문",
+    "type": "명사"
+  },
+  {
+    "id": 461,
+    "kanji": "法律",
+    "reading": "ほうりつ",
+    "meaning": "법률",
+    "type": "명사"
+  },
+  {
+    "id": 462,
+    "kanji": "募集",
+    "reading": "ぼしゅう",
+    "meaning": "모집",
+    "type": "명사"
+  },
+  {
+    "id": 463,
+    "kanji": "孫",
+    "reading": "まご",
+    "meaning": "손자",
+    "type": "명사"
+  },
+  {
+    "id": 464,
+    "kanji": "豆",
+    "reading": "まめ",
+    "meaning": "콩",
+    "type": "명사"
+  },
+  {
+    "id": 465,
+    "kanji": "満足",
+    "reading": "まんぞく",
+    "meaning": "만족",
+    "type": "명사"
+  },
+  {
+    "id": 466,
+    "kanji": "湖",
+    "reading": "みずうみ",
+    "meaning": "호수",
+    "type": "명사"
+  },
+  {
+    "id": 467,
+    "kanji": "緑",
+    "reading": "みどり",
+    "meaning": "녹색, 초록",
+    "type": "명사"
+  },
+  {
+    "id": 468,
+    "kanji": "未来",
+    "reading": "みらい",
+    "meaning": "미래",
+    "type": "명사"
+  },
+  {
+    "id": 469,
+    "kanji": "命令",
+    "reading": "めいれい",
+    "meaning": "명령",
+    "type": "명사"
+  },
+  {
+    "id": 470,
+    "kanji": "免許",
+    "reading": "めんきょ",
+    "meaning": "면허",
+    "type": "명사"
+  },
+  {
+    "id": 471,
+    "kanji": "面接",
+    "reading": "めんせつ",
+    "meaning": "면접",
+    "type": "명사"
+  },
+  {
+    "id": 472,
+    "kanji": "目的",
+    "reading": "もくてき",
+    "meaning": "목적",
+    "type": "명사"
+  },
+  {
+    "id": 473,
+    "kanji": "目標",
+    "reading": "もくひょう",
+    "meaning": "목표",
+    "type": "명사"
+  },
+  {
+    "id": 474,
+    "kanji": "文字",
+    "reading": "もじ",
+    "meaning": "문자",
+    "type": "명사"
+  },
+  {
+    "id": 475,
+    "kanji": "森",
+    "reading": "もり",
+    "meaning": "숲",
+    "type": "명사"
+  },
+  {
+    "id": 476,
+    "kanji": "文句",
+    "reading": "もんく",
+    "meaning": "불평, 불만",
+    "type": "명사"
+  },
+  {
+    "id": 477,
+    "kanji": "屋根",
+    "reading": "やね",
+    "meaning": "지붕",
+    "type": "명사"
+  },
+  {
+    "id": 478,
+    "kanji": "床",
+    "reading": "ゆか",
+    "meaning": "마루",
+    "type": "명사"
+  },
+  {
+    "id": 479,
+    "kanji": "輸出",
+    "reading": "ゆしゅつ",
+    "meaning": "수출",
+    "type": "명사"
+  },
+  {
+    "id": 480,
+    "kanji": "輸入",
+    "reading": "ゆにゅう",
+    "meaning": "수입",
+    "type": "명사"
+  },
+  {
+    "id": 481,
+    "kanji": "容器",
+    "reading": "ようき",
+    "meaning": "용기",
+    "type": "명사"
+  },
+  {
+    "id": 482,
+    "kanji": "横",
+    "reading": "よこ",
+    "meaning": "옆",
+    "type": "명사"
+  },
+  {
+    "id": 483,
+    "kanji": "汚れ",
+    "reading": "よごれ",
+    "meaning": "더러움, 오염",
+    "type": "명사"
+  },
+  {
+    "id": 484,
+    "kanji": "予測",
+    "reading": "よそく",
+    "meaning": "예측",
+    "type": "명사"
+  },
+  {
+    "id": 485,
+    "kanji": "夜中",
+    "reading": "よなか",
+    "meaning": "밤중",
+    "type": "명사"
+  },
+  {
+    "id": 486,
+    "kanji": "予防",
+    "reading": "よぼう",
+    "meaning": "예방",
+    "type": "명사"
+  },
+  {
+    "id": 487,
+    "kanji": "留守",
+    "reading": "るす",
+    "meaning": "부재(중)",
+    "type": "명사"
+  },
+  {
+    "id": 488,
+    "kanji": "列",
+    "reading": "れつ",
+    "meaning": "열, 줄",
+    "type": "명사"
+  },
+  {
+    "id": 489,
+    "kanji": "連休",
+    "reading": "れんきゅう",
+    "meaning": "연휴",
+    "type": "명사"
+  },
+  {
+    "id": 490,
+    "kanji": "訳",
+    "reading": "わけ",
+    "meaning": "이유",
+    "type": "명사"
+  },
+  {
+    "id": 491,
+    "kanji": "割合",
+    "reading": "わりあい",
+    "meaning": "비율",
+    "type": "명사"
+  },
+  {
+    "id": 492,
+    "kanji": "相変わらず",
+    "reading": "あいかわらず",
+    "meaning": "변함없이",
+    "type": "부사"
+  },
+  {
+    "id": 493,
+    "kanji": "必ず",
+    "reading": "かならず",
+    "meaning": "반드시",
+    "type": "부사"
+  },
+  {
+    "id": 494,
+    "kanji": "急に",
+    "reading": "きゅうに",
+    "meaning": "갑자기",
+    "type": "부사"
+  },
+  {
+    "id": 495,
+    "kanji": "次第に",
+    "reading": "しだいに",
+    "meaning": "점점, 서서히",
+    "type": "부사"
+  },
+  {
+    "id": 496,
+    "kanji": "全て",
+    "reading": "すべて",
+    "meaning": "모두",
+    "type": "부사"
+  },
+  {
+    "id": 497,
+    "kanji": "絶対",
+    "reading": "ぜったい",
+    "meaning": "절대로, 꼭",
+    "type": "부사"
+  },
+  {
+    "id": 498,
+    "kanji": "多少",
+    "reading": "たしょう",
+    "meaning": "다소",
+    "type": "부사"
+  },
+  {
+    "id": 499,
+    "kanji": "当然",
+    "reading": "とうぜん",
+    "meaning": "당연히",
+    "type": "부사"
+  },
+  {
+    "id": 500,
+    "kanji": "突然",
+    "reading": "とつぜん",
+    "meaning": "돌연, 갑자기",
+    "type": "부사"
+  }
+];
+
+let deck = [];
+let current = 0;
+let flipped = false;
+let knows = 0;
+let agains = 0;
+let againIds = new Set();
+let currentFilter = '전체';
+
+function getFiltered() {
+  if (currentFilter === '전체') return [...WORDS];
+  if (currentFilter === '복습') return WORDS.filter(w => againIds.has(w.id));
+  return WORDS.filter(w => w.type === currentFilter);
+}
+
+function setFilter(f) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  resetDeck();
+}
+
+function resetDeck() {
+  deck = getFiltered();
+  current = 0; flipped = false; knows = 0; agains = 0;
+  document.getElementById('completion').classList.remove('show');
+  document.getElementById('main-view').style.display = 'block';
+  showCard();
+  updateStats();
+}
+
+function shuffleDeck() {
+  deck = getFiltered();
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  current = 0; flipped = false; knows = 0; agains = 0;
+  document.getElementById('completion').classList.remove('show');
+  document.getElementById('main-view').style.display = 'block';
+  showCard(); updateStats();
+}
+
+function resetAll() {
+  againIds.clear();
+  currentFilter = '전체';
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.filter-btn').classList.add('active');
+  resetDeck();
+}
+
+function typeClass(t) {
+  return 'type-' + t;
+}
+
+function showCard() {
+  if (current >= deck.length) { showCompletion(); return; }
+  const w = deck[current];
+  document.getElementById('card').classList.remove('flipped');
+  flipped = false;
+
+  document.getElementById('c-type').textContent = w.type;
+  document.getElementById('c-type').className = 'card-type ' + typeClass(w.type);
+  document.getElementById('c-num').textContent = '#' + w.id;
+  document.getElementById('c-kanji').textContent = w.kanji;
+  document.getElementById('c-reading').textContent = w.reading;
+
+  document.getElementById('c-type-b').textContent = w.type;
+  document.getElementById('c-type-b').className = 'card-type ' + typeClass(w.type);
+  document.getElementById('c-meaning').textContent = w.meaning;
+  document.getElementById('c-kanji-b').textContent = w.kanji;
+  document.getElementById('c-reading-b').textContent = w.reading;
+
+  document.getElementById('flip-btn-wrap').style.display = 'block';
+  document.getElementById('action-wrap').style.display = 'none';
+
+  const total = deck.length;
+  const done = current;
+  const pct = total > 0 ? Math.round(done / total * 100) : 0;
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-label-l').textContent = pct + '% 완료';
+  document.getElementById('prog-label-r').textContent = (current + 1) + ' / ' + total;
+  document.getElementById('prog-info').textContent = (current + 1) + ' / ' + total;
+}
+
+function flipCard() {
+  if (current >= deck.length) return;
+  flipped = !flipped;
+  document.getElementById('card').classList.toggle('flipped', flipped);
+  document.getElementById('flip-btn-wrap').style.display = flipped ? 'none' : 'block';
+  document.getElementById('action-wrap').style.display = flipped ? 'block' : 'none';
+}
+
+function answer(knew) {
+  if (knew) {
+    knows++;
+    againIds.delete(deck[current].id);
+  } else {
+    agains++;
+    againIds.add(deck[current].id);
+  }
+  current++;
+  updateStats();
+  showCard();
+}
+
+function updateStats() {
+  document.getElementById('s-know').textContent = knows;
+  document.getElementById('s-again').textContent = agains;
+  document.getElementById('s-left').textContent = Math.max(0, deck.length - current);
+}
+
+function showCompletion() {
+  document.getElementById('main-view').style.display = 'none';
+  document.getElementById('completion').classList.add('show');
+  const msg = `알았어 ${knows}개 · 복습 필요 ${agains}개\n정답률 ${deck.length > 0 ? Math.round(knows/deck.length*100) : 0}%`;
+  document.getElementById('completion-msg').textContent = msg;
+}
+
+function restartReview() {
+  if (againIds.size === 0) { alert('복습 단어가 없어요! 모두 외웠어요 🎉'); return; }
+  currentFilter = '복습';
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.filter-btn')[6].classList.add('active');
+  resetDeck();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); if (!flipped) flipCard(); }
+  if (e.code === 'ArrowLeft' && flipped) answer(false);
+  if (e.code === 'ArrowRight' && flipped) answer(true);
+});
+
+resetDeck();
+</script>
+</body>
+</html>
